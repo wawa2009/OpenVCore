@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  /* OLED: true black behind everything, with surfaces lifted just enough to
+     separate from it. Pure #000 turns those pixels off on an emissive panel. */
+  --color-page: #000000;
+  --color-deep: #000000;
+  --color-card: #080808;
+  --color-raise: #141414;
+  --color-inset: #050505;
+
+  --color-ink: #f4f2ee;
+  --color-ink-2: #a6a39d;
+  --color-ink-3: #7d7a75;
+
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-line-strong: rgba(255, 255, 255, 0.18);
+
+  --color-ember: #e2703f;
+  --color-ember-hi: #ec8154;
+  --color-ember-soft: rgba(226, 112, 63, 0.14);
+  --color-good: #4cc38a;
+  --color-bad: #e5484d;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-card: 16px;
+  --radius-panel: 20px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    background-color: var(--color-page);
+  }
+
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-ember);
+    color: var(--color-page);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-deep);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-raise);
+    border-radius: 8px;
+    border: 2px solid var(--color-deep);
+  }
+}
+
+@utility hairline {
+  border: 1px solid var(--color-line);
+}
+
+/* Keyboard keycap, used for the copy shortcut hint. */
+@utility keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  border: 1px solid var(--color-line-strong);
+  background-color: var(--color-raise);
+  color: var(--color-ink-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-plus {
+  transform: rotate(45deg);
+}
+.faq-plus {
+  transition: transform 200ms var(--ease-out);
+}
+
+/* Page entrance. Content settles into place instead of appearing. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 520ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
